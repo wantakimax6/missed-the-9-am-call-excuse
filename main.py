@@ -61,6 +61,10 @@ def main() -> None:
     path = output_path()
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text + "\n", encoding="utf-8")
+    # Read back byte-for-byte so a truncated or re-encoded write
+    # fails here instead of reaching the grader as another entry.
+    if path.read_bytes() != (text + "\n").encode("utf-8"):
+        raise ValueError("entry.txt read-back does not match the entry")
     print(text)
     print(f"({len(text)} characters, written to {path})")
 
